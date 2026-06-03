@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard Admin - DURANIMPORT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2a10 10 0 0 1 10 10c0 .552-.004 1-.004 1h-2c0-4.418-3.582-8-8-8S4 8.582 4 13c0 3.5 2.2 6.5 5.3 7.6l-.7 2A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../src/assets/css/styles.css">
+  <style>
+    .admin-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 260px;
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+      padding-top: 20px;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+    .admin-main {
+      margin-left: 260px;
+      min-height: 100vh;
+      background: #f5f5f7;
+    }
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 24px;
+      color: rgba(255,255,255,0.7);
+      transition: all 0.3s;
+      border-left: 3px solid transparent;
+    }
+    .admin-nav-item:hover, .admin-nav-item.active {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border-left-color: #0071e3;
+    }
+    .admin-nav-item i {
+      width: 20px;
+      margin-right: 12px;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chart-container {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    @media (max-width: 768px) {
+      .admin-sidebar { width: 60px; }
+      .admin-sidebar .nav-text { display: none; }
+      .admin-main { margin-left: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="text-center mb-4 px-3">
+      <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #0071e3 0%, #34c759 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+        <i class="fas fa-mobile-alt text-white fa-lg"></i>
+      </div>
+      <h6 class="text-white mt-2 mb-0 nav-text">DURANIMPORT</h6>
+      <small class="text-muted nav-text">Admin Panel</small>
+    </div>
+
+    <nav class="mt-4">
+      <a href="index.html" class="admin-nav-item active">
+        <i class="fas fa-chart-line"></i>
+        <span class="nav-text">Tableau de Bord</span>
+      </a>
+      <a href="products.html" class="admin-nav-item">
+        <i class="fas fa-box"></i>
+        <span class="nav-text">Produits</span>
+      </a>
+      <a href="orders.html" class="admin-nav-item">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="nav-text">Commandes</span>
+      </a>
+      <a href="customers.html" class="admin-nav-item">
+        <i class="fas fa-users"></i>
+        <span class="nav-text">Clients</span>
+      </a>
+      <a href="payments.html" class="admin-nav-item">
+        <i class="fas fa-credit-card"></i>
+        <span class="nav-text">Paiements</span>
+      </a>
+      <a href="analytics.html" class="admin-nav-item">
+        <i class="fas fa-chart-bar"></i>
+        <span class="nav-text">Analytics</span>
+      </a>
+      <a href="settings.html" class="admin-nav-item">
+        <i class="fas fa-cog"></i>
+        <span class="nav-text">Paramètres</span>
+      </a>
+
+      <hr class="mx-3" style="border-color: rgba(255,255,255,0.1);">
+
+      <a href="../index.html" class="admin-nav-item text-warning">
+        <i class="fas fa-external-link-alt"></i>
+        <span class="nav-text">Voir le Site</span>
+      </a>
+      <a href="login.html" class="admin-nav-item text-danger logout-btn">
+        <i class="fas fa-sign-out-alt"></i>
+        <span class="nav-text">Déconnexion</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <!-- Top Bar -->
+    <header class="bg-white px-4 py-3 d-flex justify-content-between align-items-center" style="box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+      <div>
+        <h4 class="mb-0">Tableau de Bord</h4>
+        <small class="text-muted">Bienvenue, Administrateur</small>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-outline btn-sm position-relative">
+          <i class="fas fa-bell"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">3</span>
+        </button>
+        <div class="dropdown">
+          <button class="btn dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+            <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=100" alt="Admin" class="rounded-circle" width="35" height="35">
+            <span>Admin</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog me-2"></i>Paramètres</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger logout-btn" href="#"><i class="fas fa-sign-out-alt me-2"></i>Déconnexion</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="p-4">
+      <!-- Stats Cards -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between">
+              <div>
+                <p class="text-muted mb-1">Ventes Totales</p>
+                <h3 class="mb-0">12,500,000 <small class="text-muted">FCFA</small></h3>
+                <small class="text-success"><i class="fas fa-arrow-up me-1"></i>+12.5%</small>
+              </div>
+              <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <i class="fas fa-chart-line text-white fa-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between">
+              <div>
+                <p class="text-muted mb-1">Commandes</p>
+                <h3 class="mb-0">156</h3>
+                <small class="text-success"><i class="fas fa-arrow-up me-1"></i>+8.2%</small>
+              </div>
+              <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <i class="fas fa-shopping-bag text-white fa-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between">
+              <div>
+                <p class="text-muted mb-1">Clients</p>
+                <h3 class="mb-0">523</h3>
+                <small class="text-success"><i class="fas fa-arrow-up me-1"></i>+15.3%</small>
+              </div>
+              <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <i class="fas fa-users text-white fa-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between">
+              <div>
+                <p class="text-muted mb-1">Produits</p>
+                <h3 class="mb-0">89</h3>
+                <small class="text-warning"><i class="fas fa-minus me-1"></i>12 en rupture</small>
+              </div>
+              <div class="stat-icon" style="background: linear-gradient(135deg, #34c759 0%, #30d158 100%);">
+                <i class="fas fa-box text-white fa-xl"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="row g-4 mb-4">
+        <div class="col-xl-8">
+          <div class="chart-container">
+            <h5 class="mb-4">Ventes Mensuelles</h5>
+            <canvas id="salesChart" height="100"></canvas>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="chart-container">
+            <h5 class="mb-4">Produits les Plus Vendus</h5>
+            <canvas id="productsChart" height="200"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders & Stats -->
+      <div class="row g-4">
+        <div class="col-xl-8">
+          <div class="chart-container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h5 class="mb-0">Commandes Récentes</h5>
+              <a href="orders.html" class="btn btn-outline btn-sm">Voir tout</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Commande</th>
+                    <th>Client</th>
+                    <th>Produit</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>#ORD-2024-089</strong></td>
+                    <td>Amadou Diallo</td>
+                    <td>iPhone 15 Pro Max</td>
+                    <td><strong>850,000 FCFA</strong></td>
+                    <td><span class="badge bg-success">Livré</span></td>
+                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-eye"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#ORD-2024-088</strong></td>
+                    <td>Fatou Ndiaye</td>
+                    <td>iPhone 14 Pro</td>
+                    <td><strong>520,000 FCFA</strong></td>
+                    <td><span class="badge bg-primary">En transit</span></td>
+                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-eye"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#ORD-2024-087</strong></td>
+                    <td>Ousmane Sow</td>
+                    <td>iPhone 13</td>
+                    <td><strong>340,000 FCFA</strong></td>
+                    <td><span class="badge bg-warning">En traitement</span></td>
+                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-eye"></i></button></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#ORD-2024-086</strong></td>
+                    <td>Mariama Ba</td>
+                    <td>iPhone 12</td>
+                    <td><strong>230,000 FCFA</strong></td>
+                    <td><span class="badge bg-secondary">En attente</span></td>
+                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-eye"></i></button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="chart-container mb-4">
+            <h5 class="mb-3">Méthodes de Paiement</h5>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="d-flex align-items-center">
+                <div style="width: 40px; height: 40px; background: #ffcc00; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                  <span style="font-weight: bold; font-size: 12px;">MTN</span>
+                </div>
+                <span class="ms-3">MTN MoMo</span>
+              </div>
+              <strong>45%</strong>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="d-flex align-items-center">
+                <div style="width: 40px; height: 40px; background: #00c4cc; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 10px;">MOOV</div>
+                <span class="ms-3">Moov Money</span>
+              </div>
+              <strong>28%</strong>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="d-flex align-items-center">
+                <div style="width: 40px; height: 40px; background: #e31837; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 10px;">CELTI</div>
+                <span class="ms-3">Celtis Cash</span>
+              </div>
+              <strong>15%</strong>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center">
+                <div style="width: 40px; height: 40px; background: #34c759; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                  <i class="fas fa-money-bill text-white"></i>
+                </div>
+                <span class="ms-3">Paiement Cash</span>
+              </div>
+              <strong>12%</strong>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <h5 class="mb-3">Alertes Stock</h5>
+            <div class="d-flex align-items-center justify-content-between mb-2 p-2 rounded" style="background: #fff3cd;">
+              <span>iPhone 11</span>
+              <span class="badge bg-warning">Stock: 3</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-2 p-2 rounded" style="background: #f8d7da;">
+              <span>iPhone XR</span>
+              <span class="badge bg-danger">Stock: 0</span>
+            </div>
+            <div class="d-flex align-items-center justify-content-between p-2 rounded" style="background: #fff3cd;">
+              <span>iPhone 12</span>
+              <span class="badge bg-warning">Stock: 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Check authentication
+    const admin = localStorage.getItem('duranimport_admin');
+    if (!admin || !JSON.parse(admin).loggedIn) {
+      window.location.href = 'login.html';
+    }
+
+    // Logout
+    document.querySelectorAll('.logout-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('duranimport_admin');
+        window.location.href = 'login.html';
+      });
+    });
+
+    // Sales Chart
+    const salesCtx = document.getElementById('salesChart').getContext('2d');
+    new Chart(salesCtx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+        datasets: [{
+          label: 'Ventes (FCFA)',
+          data: [2500000, 3200000, 2800000, 3500000, 4200000, 4800000],
+          borderColor: '#0071e3',
+          backgroundColor: 'rgba(0, 113, 227, 0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+
+    // Products Chart
+    const productsCtx = document.getElementById('productsChart').getContext('2d');
+    new Chart(productsCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['iPhone 15', 'iPhone 14', 'iPhone 13', 'iPhone 12', 'Autres'],
+        datasets: [{
+          data: [35, 25, 20, 12, 8],
+          backgroundColor: ['#0071e3', '#34c759', '#ff9500', '#ff3b30', '#8e8e93']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

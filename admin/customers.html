@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestion Clients - DURANIMPORT Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2a10 10 0 0 1 10 10c0 .552-.004 1-.004 1h-2c0-4.418-3.582-8-8-8S4 8.582 4 13c0 3.5 2.2 6.5 5.3 7.6l-.7 2A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../src/assets/css/styles.css">
+  <style>
+    .admin-sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;background:linear-gradient(180deg,#1a1a2e 0%,#16213e 100%);padding-top:20px;overflow-y:auto;z-index:1000}
+    .admin-main{margin-left:260px;min-height:100vh;background:#f5f5f7}
+    .admin-nav-item{display:flex;align-items:center;padding:12px 24px;color:rgba(255,255,255,0.7);transition:all 0.3s;border-left:3px solid transparent}
+    .admin-nav-item:hover,.admin-nav-item.active{background:rgba(255,255,255,0.1);color:#fff;border-left-color:#0071e3}
+    .admin-nav-item i{width:20px;margin-right:12px}
+    .stat-card{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+    .customer-avatar{width:50px;height:50px;border-radius:12px;object-fit:cover}
+  </style>
+</head>
+<body>
+  <aside class="admin-sidebar">
+    <div class="text-center mb-4 px-3">
+      <div style="width:50px;height:50px;background:linear-gradient(135deg,#0071e3 0%,#34c759 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto">
+        <i class="fas fa-mobile-alt text-white fa-lg"></i>
+      </div>
+      <h6 class="text-white mt-2 mb-0">DURANIMPORT</h6>
+      <small class="text-muted">Admin Panel</small>
+    </div>
+    <nav class="mt-4">
+      <a href="index.html" class="admin-nav-item"><i class="fas fa-chart-line"></i><span>Tableau de Bord</span></a>
+      <a href="products.html" class="admin-nav-item"><i class="fas fa-box"></i><span>Produits</span></a>
+      <a href="orders.html" class="admin-nav-item"><i class="fas fa-shopping-bag"></i><span>Commandes</span></a>
+      <a href="customers.html" class="admin-nav-item active"><i class="fas fa-users"></i><span>Clients</span></a>
+      <a href="payments.html" class="admin-nav-item"><i class="fas fa-credit-card"></i><span>Paiements</span></a>
+      <a href="analytics.html" class="admin-nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+      <a href="settings.html" class="admin-nav-item"><i class="fas fa-cog"></i><span>Paramètres</span></a>
+      <hr class="mx-3" style="border-color:rgba(255,255,255,0.1)">
+      <a href="../index.html" class="admin-nav-item text-warning"><i class="fas fa-external-link-alt"></i><span>Voir le Site</span></a>
+      <a href="login.html" class="admin-nav-item text-danger logout-btn"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="bg-white px-4 py-3 d-flex justify-content-between align-items-center" style="box-shadow:0 2px 10px rgba(0,0,0,0.05)">
+      <div><h4 class="mb-0">Gestion des Clients</h4><small class="text-muted">Gérez votre base clients</small></div>
+      <div>
+        <button class="btn btn-outline me-2"><i class="fas fa-download me-2"></i>Export</button>
+        <button class="btn btn-primary"><i class="fas fa-plus me-2"></i>Ajouter Client</button>
+      </div>
+    </header>
+
+    <div class="p-4">
+      <!-- Stats -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="stat-card text-center">
+            <div class="display-4 text-primary mb-0">523</div>
+            <small class="text-muted">Total Clients</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card text-center">
+            <div class="display-4 text-success mb-0">412</div>
+            <small class="text-muted">Clients Actifs</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card text-center">
+            <div class="display-4 text-info mb-0">87</div>
+            <small class="text-muted">Nouveaux (30j)</small>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card text-center">
+            <div class="display-4 text-warning mb-0">24</div>
+            <small class="text-muted">VIP</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="stat-card mb-4">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="Rechercher un client...">
+          </div>
+          <div class="col-md-2">
+            <select class="form-select">
+              <option value="">Tous statuts</option>
+              <option value="active">Actif</option>
+              <option value="inactive">Inactif</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select">
+              <option value="">Toutes villes</option>
+              <option value="dakar">Dakar</option>
+              <option value="thies">Thiès</option>
+              <option value="saint-louis">Saint-Louis</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-primary w-100"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customers Table -->
+      <div class="stat-card">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th><input type="checkbox" class="form-check-input"></th>
+                <th>Client</th>
+                <th>Contact</th>
+                <th>Ville</th>
+                <th>Commandes</th>
+                <th>Total Achats</th>
+                <th>Statut</th>
+                <th>Inscription</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="form-check-input"></td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?w=100" class="customer-avatar me-3">
+                    <div>
+                      <strong>Amadou Diallo</strong>
+                      <span class="badge bg-warning ms-2">VIP</span>
+                    </div>
+                  </div>
+                </td>
+                <td>+221 77 123 45 67<br><small class="text-muted">amadou@email.com</small></td>
+                <td>Dakar</td>
+                <td><strong>12</strong></td>
+                <td><strong>2,500,000 FCFA</strong></td>
+                <td><span class="badge bg-success">Actif</span></td>
+                <td><small>15/06/2023</small></td>
+                <td>
+                  <button class="btn btn-sm btn-outline me-1"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-sm btn-outline text-primary"><i class="fas fa-edit"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="form-check-input"></td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img src="https://images.pexels.com/photos/774866/pexels-photo-774866.jpeg?w=100" class="customer-avatar me-3">
+                    <div><strong>Fatou Ndiaye</strong></div>
+                  </div>
+                </td>
+                <td>+221 78 234 56 78<br><small class="text-muted">fatou@email.com</small></td>
+                <td>Thiès</td>
+                <td><strong>5</strong></td>
+                <td><strong>1,200,000 FCFA</strong></td>
+                <td><span class="badge bg-success">Actif</span></td>
+                <td><small>20/08/2023</small></td>
+                <td>
+                  <button class="btn btn-sm btn-outline me-1"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-sm btn-outline text-primary"><i class="fas fa-edit"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="form-check-input"></td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img src="https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?w=100" class="customer-avatar me-3">
+                    <div><strong>Ousmane Sow</strong></div>
+                  </div>
+                </td>
+                <td>+221 76 345 67 89<br><small class="text-muted">ousmane@email.com</small></td>
+                <td>Saint-Louis</td>
+                <td><strong>3</strong></td>
+                <td><strong>680,000 FCFA</strong></td>
+                <td><span class="badge bg-success">Actif</span></td>
+                <td><small>05/12/2023</small></td>
+                <td>
+                  <button class="btn btn-sm btn-outline me-1"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-sm btn-outline text-primary"><i class="fas fa-edit"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="form-check-input"></td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?w=100" class="customer-avatar me-3">
+                    <div><strong>Mariama Ba</strong></div>
+                  </div>
+                </td>
+                <td>+221 70 456 78 90<br><small class="text-muted">mariama@email.com</small></td>
+                <td>Dakar</td>
+                <td><strong>1</strong></td>
+                <td><strong>230,000 FCFA</strong></td>
+                <td><span class="badge bg-secondary">Inactif</span></td>
+                <td><small>10/01/2024</small></td>
+                <td>
+                  <button class="btn btn-sm btn-outline me-1"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-sm btn-outline text-primary"><i class="fas fa-edit"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><a class="page-link" href="#">Précédent</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const admin = localStorage.getItem('duranimport_admin');
+    if (!admin || !JSON.parse(admin).loggedIn) window.location.href = 'login.html';
+
+    document.querySelectorAll('.logout-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('duranimport_admin');
+        window.location.href = 'login.html';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boutique DURANIMPORT - Découvrez notre collection d'iPhone reconditionnés">
+  <meta name="keywords" content="iPhone, boutique, reconditionné, achat, Sénégal">
+  <title>Boutique - DURANIMPORT | iPhone Reconditionnés</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2a10 10 0 0 1 10 10c0 .552-.004 1-.004 1h-2c0-4.418-3.582-8-8-8S4 8.582 4 13c0 3.5 2.2 6.5 5.3 7.6l-.7 2A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./src/assets/css/styles.css">
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader-wrapper" aria-label="Chargement en cours">
+    <div class="loader"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg" role="navigation" aria-label="Menu principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-mobile-alt"></i>
+        <span>DURANIMPORT</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Accueil</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="shop.html">Boutique</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">À Propos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" class="nav-link position-relative" aria-label="Rechercher">
+            <i class="fas fa-search nav-icon"></i>
+          </a>
+          <a href="#" class="nav-link position-relative" aria-label="Favoris">
+            <i class="fas fa-heart nav-icon"></i>
+            <span class="cart-badge wishlist-badge" style="display: none;">0</span>
+          </a>
+          <a href="cart.html" class="nav-link position-relative" aria-label="Panier">
+            <i class="fas fa-shopping-cart nav-icon"></i>
+            <span class="cart-badge" style="display: none;">0</span>
+          </a>
+          <a href="login.html" class="nav-link user-menu" aria-label="Mon compte">
+            <i class="fas fa-user nav-icon"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="pt-5" style="margin-top: 80px;">
+    <!-- Page Header -->
+    <section class="section py-5 bg-light">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Boutique</li>
+          </ol>
+        </nav>
+        <div class="section-title mb-0">
+          <h1 class="display-5">Notre Collection</h1>
+          <p class="lead text-muted">Découvrez tous nos iPhone reconditionnés avec garantie</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop Content -->
+    <section class="section pt-5">
+      <div class="container">
+        <div class="row">
+          <!-- Filters Sidebar -->
+          <aside class="col-lg-3 mb-4">
+            <div class="filter-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Filtres</h5>
+                <button class="btn btn-sm btn-link text-decoration-none" id="reset-filters">
+                  Réinitialiser
+                </button>
+              </div>
+
+              <!-- Search -->
+              <div class="mb-4">
+                <div class="input-group">
+                  <span class="input-group-icon">
+                    <i class="fas fa-search"></i>
+                  </span>
+                  <input type="text" class="form-control search-input" placeholder="Rechercher un iPhone..." aria-label="Rechercher">
+                </div>
+              </div>
+
+              <!-- Price Range -->
+              <div class="mb-4">
+                <div class="filter-title">
+                  <span>Prix</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="price-range">
+                  <div class="price-inputs">
+                    <div class="price-input">
+                      <label class="small text-muted">Min</label>
+                      <input type="number" id="priceMin" class="form-control form-control-sm" value="0" min="0" step="10000">
+                    </div>
+                    <div class="price-input">
+                      <label class="small text-muted">Max</label>
+                      <input type="number" id="priceMax" class="form-control form-control-sm" value="1000000" min="0" step="10000">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Model Filter -->
+              <div class="mb-4">
+                <div class="filter-title">
+                  <span>Modèle</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-options">
+                  <label class="filter-option" data-filter="model">
+                    <input type="checkbox" class="d-none" data-value="15">
+                    <span class="filter-checkbox"></span>
+                    <span>iPhone 15</span>
+                  </label>
+                  <label class="filter-option" data-filter="model">
+                    <input type="checkbox" class="d-none" data-value="14">
+                    <span class="filter-checkbox"></span>
+                    <span>iPhone 14</span>
+                  </label>
+                  <label class="filter-option" data-filter="model">
+                    <input type="checkbox" class="d-none" data-value="13">
+                    <span class="filter-checkbox"></span>
+                    <span>iPhone 13</span>
+                  </label>
+                  <label class="filter-option" data-filter="model">
+                    <input type="checkbox" class="d-none" data-value="12">
+                    <span class="filter-checkbox"></span>
+                    <span>iPhone 12</span>
+                  </label>
+                  <label class="filter-option" data-filter="model">
+                    <input type="checkbox" class="d-none" data-value="11">
+                    <span class="filter-checkbox"></span>
+                    <span>iPhone 11</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Capacity Filter -->
+              <div class="mb-4">
+                <div class="filter-title">
+                  <span>Capacité</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-options">
+                  <label class="filter-option" data-filter="capacity">
+                    <input type="checkbox" class="d-none" data-value="64GB">
+                    <span class="filter-checkbox"></span>
+                    <span>64GB</span>
+                  </label>
+                  <label class="filter-option" data-filter="capacity">
+                    <input type="checkbox" class="d-none" data-value="128GB">
+                    <span class="filter-checkbox"></span>
+                    <span>128GB</span>
+                  </label>
+                  <label class="filter-option" data-filter="capacity">
+                    <input type="checkbox" class="d-none" data-value="256GB">
+                    <span class="filter-checkbox"></span>
+                    <span>256GB</span>
+                  </label>
+                  <label class="filter-option" data-filter="capacity">
+                    <input type="checkbox" class="d-none" data-value="512GB">
+                    <span class="filter-checkbox"></span>
+                    <span>512GB</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Condition Filter -->
+              <div class="mb-4">
+                <div class="filter-title">
+                  <span>État</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="filter-options">
+                  <label class="filter-option" data-filter="condition">
+                    <input type="checkbox" class="d-none" data-value="Excellent">
+                    <span class="filter-checkbox"></span>
+                    <span>Excellent</span>
+                  </label>
+                  <label class="filter-option" data-filter="condition">
+                    <input type="checkbox" class="d-none" data-value="Très bon">
+                    <span class="filter-checkbox"></span>
+                    <span>Très bon</span>
+                  </label>
+                  <label class="filter-option" data-filter="condition">
+                    <input type="checkbox" class="d-none" data-value="Bon">
+                    <span class="filter-checkbox"></span>
+                    <span>Bon</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Products Grid -->
+          <div class="col-lg-9">
+            <!-- Toolbar -->
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <span class="text-muted" id="product-count">12 produits</span>
+                <div class="btn-group" role="group" aria-label="Vue">
+                  <button type="button" class="btn btn-outline-secondary btn-sm active" id="grid-view">
+                    <i class="fas fa-th"></i>
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" id="list-view">
+                    <i class="fas fa-list"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-2">
+                <label class="text-muted small">Trier par:</label>
+                <select class="form-select form-select-sm" id="sort-select" style="width: auto;">
+                  <option value="popular">Popularité</option>
+                  <option value="price-asc">Prix croissant</option>
+                  <option value="price-desc">Prix décroissant</option>
+                  <option value="newest">Nouveautés</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row g-4" id="products-grid">
+              <!-- Products will be loaded here -->
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Navigation des produits" class="mt-5">
+              <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                  <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                    <i class="fas fa-chevron-left"></i>
+                  </a>
+                </li>
+                <li class="page-item active" aria-current="page">
+                  <a class="page-link" href="#">1</a>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                  <a class="page-link" href="#">
+                    <i class="fas fa-chevron-right"></i>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+            <i class="fas fa-mobile-alt me-2"></i>DURANIMPORT
+          </div>
+          <p>Votre destination de confiance pour des iPhone reconditionnés de qualité premium au Sénégal.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="https://wa.me/221771234567" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h5>Navigation</h5>
+            <ul>
+              <li><a href="index.html">Accueil</a></li>
+              <li><a href="shop.html">Boutique</a></li>
+              <li><a href="about.html">À Propos</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-links">
+            <h5>Service Client</h5>
+            <ul>
+              <li><a href="about.html#faq">FAQ</a></li>
+              <li><a href="#">Livraison</a></li>
+              <li><a href="#">Retours</a></li>
+              <li><a href="#">Garantie</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-links">
+            <h5>Contact</h5>
+            <ul>
+              <li><i class="fas fa-map-marker-alt me-2"></i>Dakar, Sénégal</li>
+              <li><i class="fas fa-phone me-2"></i>+221 77 123 45 67</li>
+              <li><i class="fas fa-envelope me-2"></i>contact@duranimport.com</li>
+              <li><i class="fas fa-clock me-2"></i>Lun-Sam: 9h-19h</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start mb-2 mb-md-0">
+            <p class="mb-0">&copy; 2024 DURANIMPORT. Tous droits réservés.</p>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/MasterCard_Logo.svg/200px-MasterCard_Logo.svg.png" alt="MasterCard" height="30" class="me-2">
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="./src/assets/js/app.js"></script>
+
+  <!-- Page Specific JS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.DURANIMPORT) {
+        const PRODUCTS = window.DURANIMPORT.PRODUCTS;
+        const Utils = window.DURANIMPORT.Utils;
+
+        const ProductCardShop = {
+          render(product) {
+            return `
+              <div class="col-md-6 col-lg-4">
+                <div class="product-card hover-lift scroll-reveal" data-product-id="${product.id}">
+                  <div class="product-image-wrapper">
+                    <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+                    ${product.badge ? `<span class="product-badge badge-${product.badge}">${this.getBadgeText(product.badge)}</span>` : ''}
+                  </div>
+                  <div class="product-info">
+                    <h5 class="product-title">${product.name}</h5>
+                    <p class="product-specs">${product.capacity} • ${product.condition} • ${product.batteryHealth}% batterie</p>
+                    <div class="product-price">
+                      <span class="price-current">${Utils.formatPrice(product.price)}</span>
+                      ${product.originalPrice ? `<span class="price-original">${Utils.formatPrice(product.originalPrice)}</span>` : ''}
+                    </div>
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-primary btn-sm flex-grow-1 add-to-cart-btn" data-product-id="${product.id}">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        Ajouter
+                      </button>
+                      <button class="btn btn-outline btn-sm wishlist-btn" data-product-id="${product.id}">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          },
+          getBadgeText(badge) {
+            const texts = { new: 'Nouveau', sale: 'Promo', popular: 'Populaire' };
+            return texts[badge] || '';
+          },
+          bindEvents() {
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+              btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const productId = parseInt(e.currentTarget.dataset.productId);
+                window.DURANIMPORT.Cart.add(productId);
+              });
+            });
+
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+              btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const productId = parseInt(e.currentTarget.dataset.productId);
+                window.DURANIMPORT.Wishlist.toggle(productId);
+                e.currentTarget.classList.toggle('active');
+              });
+            });
+
+            document.querySelectorAll('.product-card').forEach(card => {
+              card.addEventListener('click', (e) => {
+                if (!e.target.closest('button')) {
+                  const productId = card.dataset.productId;
+                  window.location.href = `product.html?id=${productId}`;
+                }
+              });
+            });
+          }
+        };
+
+        // Load products
+        const productsGrid = document.getElementById('products-grid');
+        if (productsGrid) {
+          productsGrid.innerHTML = PRODUCTS.map(product => ProductCardShop.render(product)).join('');
+          ProductCardShop.bindEvents();
+        }
+
+        // Filter functionality
+        const activeFilters = {
+          models: [],
+          capacities: [],
+          conditions: []
+        };
+
+        function applyFilters() {
+          let filtered = [...PRODUCTS];
+          const searchTerm = document.querySelector('.search-input')?.value.toLowerCase() || '';
+          const minPrice = parseInt(document.querySelector('#priceMin')?.value) || 0;
+          const maxPrice = parseInt(document.querySelector('#priceMax')?.value) || 1000000;
+
+          // Apply search
+          if (searchTerm) {
+            filtered = filtered.filter(p =>
+              p.name.toLowerCase().includes(searchTerm) ||
+              p.model.toLowerCase().includes(searchTerm)
+            );
+          }
+
+          // Apply price range
+          filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
+
+          // Apply model filter
+          if (activeFilters.models.length > 0) {
+            filtered = filtered.filter(p =>
+              activeFilters.models.some(m => p.model.includes(m))
+            );
+          }
+
+          // Apply capacity filter
+          if (activeFilters.capacities.length > 0) {
+            filtered = filtered.filter(p =>
+              activeFilters.capacities.includes(p.capacity)
+            );
+          }
+
+          // Apply condition filter
+          if (activeFilters.conditions.length > 0) {
+            filtered = filtered.filter(p =>
+              activeFilters.conditions.includes(p.condition)
+            );
+          }
+
+          // Update product count
+          const countEl = document.getElementById('product-count');
+          if (countEl) {
+            countEl.textContent = `${filtered.length} produit${filtered.length > 1 ? 's' : ''}`;
+          }
+
+          // Render products
+          productsGrid.innerHTML = filtered.length > 0
+            ? filtered.map(product => ProductCardShop.render(product)).join('')
+            : `<div class="col-12 text-center py-5"><p class="text-muted">Aucun produit trouvé</p></div>`;
+
+          ProductCardShop.bindEvents();
+        }
+
+        // Model filters
+        document.querySelectorAll('[data-filter="model"]').forEach(filter => {
+          filter.addEventListener('click', (e) => {
+            const value = filter.dataset.value;
+            const index = activeFilters.models.indexOf(value);
+            if (index > -1) {
+              activeFilters.models.splice(index, 1);
+              filter.classList.remove('active');
+            } else {
+              activeFilters.models.push(value);
+              filter.classList.add('active');
+            }
+            applyFilters();
+          });
+        });
+
+        // Capacity filters
+        document.querySelectorAll('[data-filter="capacity"]').forEach(filter => {
+          filter.addEventListener('click', (e) => {
+            const value = filter.dataset.value;
+            const index = activeFilters.capacities.indexOf(value);
+            if (index > -1) {
+              activeFilters.capacities.splice(index, 1);
+              filter.classList.remove('active');
+            } else {
+              activeFilters.capacities.push(value);
+              filter.classList.add('active');
+            }
+            applyFilters();
+          });
+        });
+
+        // Condition filters
+        document.querySelectorAll('[data-filter="condition"]').forEach(filter => {
+          filter.addEventListener('click', (e) => {
+            const value = filter.dataset.value;
+            const index = activeFilters.conditions.indexOf(value);
+            if (index > -1) {
+              activeFilters.conditions.splice(index, 1);
+              filter.classList.remove('active');
+            } else {
+              activeFilters.conditions.push(value);
+              filter.classList.add('active');
+            }
+            applyFilters();
+          });
+        });
+
+        // Price filters
+        const priceMin = document.querySelector('#priceMin');
+        const priceMax = document.querySelector('#priceMax');
+        if (priceMin && priceMax) {
+          priceMin.addEventListener('change', applyFilters);
+          priceMax.addEventListener('change', applyFilters);
+        }
+
+        // Search input
+        const searchInput = document.querySelector('.search-input');
+        if (searchInput) {
+          searchInput.addEventListener('input', applyFilters);
+        }
+
+        // Reset filters
+        const resetBtn = document.querySelector('#reset-filters');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            activeFilters.models = [];
+            activeFilters.capacities = [];
+            activeFilters.conditions = [];
+            document.querySelectorAll('.filter-option').forEach(f => f.classList.remove('active'));
+            if (priceMin) priceMin.value = 0;
+            if (priceMax) priceMax.value = 1000000;
+            if (searchInput) searchInput.value = '';
+            applyFilters();
+          });
+        }
+
+        // Sort functionality
+        const sortSelect = document.querySelector('#sort-select');
+        if (sortSelect) {
+          sortSelect.addEventListener('change', (e) => {
+            const value = e.target.value;
+            let products = Array.from(document.querySelectorAll('.product-card')).map((card, index) => {
+              const productId = parseInt(card.dataset.productId);
+              return PRODUCTS.find(p => p.id === productId);
+            });
+
+            switch (value) {
+              case 'price-asc':
+                products.sort((a, b) => a.price - b.price);
+                break;
+              case 'price-desc':
+                products.sort((a, b) => b.price - a.price);
+                break;
+              case 'newest':
+                products.reverse();
+                break;
+            }
+
+            if (productsGrid) {
+              productsGrid.innerHTML = products.map(product => ProductCardShop.render(product)).join('');
+              ProductCardShop.bindEvents();
+            }
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>

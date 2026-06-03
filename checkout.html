@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commande - DURANIMPORT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2a10 10 0 0 1 10 10c0 .552-.004 1-.004 1h-2c0-4.418-3.582-8-8-8S4 8.582 4 13c0 3.5 2.2 6.5 5.3 7.6l-.7 2A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./src/assets/css/styles.css">
+</head>
+<body>
+  <div class="loader-wrapper"><div class="loader"></div></div>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fas fa-mobile-alt"></i><span>DURANIMPORT</span></a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html">Boutique</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-5" style="margin-top: 80px;">
+    <section class="section py-5 bg-light">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="cart.html">Panier</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Commande</li>
+          </ol>
+        </nav>
+        <h1>Finaliser la Commande</h1>
+      </div>
+    </section>
+
+    <section class="section pt-5">
+      <div class="container">
+        <form id="checkout-form">
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <!-- Shipping Info -->
+              <div class="glass-card p-4 mb-4">
+                <h4 class="mb-4"><i class="fas fa-truck me-2"></i>Informations de Livraison</h4>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Prénom *</label>
+                    <input type="text" class="form-control" name="firstName" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Nom *</label>
+                    <input type="text" class="form-control" name="lastName" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Téléphone *</label>
+                    <input type="tel" class="form-control" name="phone" placeholder="+221 XX XXX XX XX" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Email *</label>
+                    <input type="email" class="form-control" name="email" required>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Adresse *</label>
+                    <input type="text" class="form-control" name="address" placeholder="Rue, numéro, appartement..." required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Ville *</label>
+                    <select class="form-select" name="city" required>
+                      <option value="">Sélectionner une ville</option>
+                      <option value="Dakar">Dakar</option>
+                      <option value="Thiès">Thiès</option>
+                      <option value="Saint-Louis">Saint-Louis</option>
+                      <option value="Kaolack">Kaolack</option>
+                      <option value="Ziguinchor">Ziguinchor</option>
+                      <option value="Touba">Touba</option>
+                      <option value="Autre">Autre</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Mode de Livraison</label>
+                    <select class="form-select" name="deliveryMode">
+                      <option value="standard">Standard (24-48h)</option>
+                      <option value="express">Express (12h) - +5000 FCFA</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Notes</label>
+                    <textarea class="form-control" name="notes" rows="3" placeholder="Instructions de livraison..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Methods -->
+              <div class="glass-card p-4 mb-4">
+                <h4 class="mb-4"><i class="fas fa-credit-card me-2"></i>Méthode de Paiement</h4>
+                <div class="payment-methods">
+                  <div class="payment-method active" data-method="mtn">
+                    <div style="width: 60px; height: 60px; background: #ffcc00; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #000; font-weight: bold;">MTN</div>
+                    <span class="payment-name">MTN Mobile Money</span>
+                  </div>
+                  <div class="payment-method" data-method="moov">
+                    <div style="width: 60px; height: 60px; background: #00c4cc; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold;">MOOV</div>
+                    <span class="payment-name">Moov Money</span>
+                  </div>
+                  <div class="payment-method" data-method="celtis">
+                    <div style="width: 60px; height: 60px; background: #e31837; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold;">CELTIIS</div>
+                    <span class="payment-name">Celtis Cash</span>
+                  </div>
+                  <div class="payment-method" data-method="cash">
+                    <div style="width: 60px; height: 60px; background: #34c759; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff;">
+                      <i class="fas fa-money-bill-wave fa-2x"></i>
+                    </div>
+                    <span class="payment-name">Paiement à la livraison</span>
+                  </div>
+                </div>
+                <input type="hidden" name="paymentMethod" id="paymentMethod" value="mtn">
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="cart-summary position-sticky" style="top: 100px;">
+                <h4 class="mb-4">Récapitulatif</h4>
+                <div id="order-items" class="mb-3">
+                  <!-- Items loaded here -->
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Sous-total</span>
+                  <span id="subtotal">0 FCFA</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Livraison</span>
+                  <span id="shipping" class="text-success">Gratuite</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>TVA (18%)</span>
+                  <span id="tax">0 FCFA</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between">
+                  <span class="fw-bold">Total</span>
+                  <span class="h4 mb-0 text-primary" id="total">0 FCFA</span>
+                </div>
+                <button type="submit" class="btn btn-success btn-lg w-100 mt-4">
+                  <i class="fas fa-lock me-2"></i>Confirmer la Commande
+                </button>
+                <p class="text-muted text-center small mt-3">
+                  <i class="fas fa-shield-alt me-1"></i>Paiement sécurisé
+                </p>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop" id="success-backdrop"></div>
+  <div class="modal-content p-5 text-center" id="success-modal" style="max-width: 500px;">
+    <div style="width: 80px; height: 80px; background: #34c759; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+      <i class="fas fa-check fa-3x text-white"></i>
+    </div>
+    <h2>Commande Confirmée!</h2>
+    <p class="text-muted">Votre commande a été enregistrée avec succès. Vous recevrez une confirmation par SMS et email.</p>
+    <p class="fw-bold">Numéro de commande: <span id="order-number">ORD-2024-001</span></p>
+    <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom py-3">
+        <p class="mb-0 text-center">&copy; 2024 DURANIMPORT. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./src/assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.DURANIMPORT) {
+        const cart = window.DURANIMPORT.Cart;
+        const utils = window.DURANIMPORT.Utils;
+
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+          method.addEventListener('click', () => {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+            method.classList.add('active');
+            document.getElementById('paymentMethod').value = method.dataset.method;
+          });
+        });
+
+        function renderOrderItems() {
+          const container = document.getElementById('order-items');
+          const items = cart.items;
+
+          if (items.length === 0) {
+            window.location.href = 'cart.html';
+            return;
+          }
+
+          container.innerHTML = items.map(item => `
+            <div class="d-flex justify-content-between mb-2">
+              <span>${item.name} x${item.quantity}</span>
+              <span>${utils.formatPrice(item.price * item.quantity)}</span>
+            </div>
+          `).join('');
+
+          updateTotals();
+        }
+
+        function updateTotals() {
+          const subtotal = cart.getTotal();
+          const shipping = subtotal >= 150000 ? 0 : 5000;
+          const tax = subtotal * 0.18;
+          const total = subtotal + shipping + tax;
+
+          document.getElementById('subtotal').textContent = utils.formatPrice(subtotal);
+          document.getElementById('shipping').textContent = shipping === 0 ? 'Gratuite' : utils.formatPrice(shipping);
+          document.getElementById('tax').textContent = utils.formatPrice(tax);
+          document.getElementById('total').textContent = utils.formatPrice(total);
+        }
+
+        // Form submission
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const formData = new FormData(e.target);
+          const data = Object.fromEntries(formData);
+
+          // Validate
+          if (!data.firstName || !data.lastName || !data.phone || !data.email || !data.address || !data.city) {
+            window.DURANIMPORT.Toast.show('Veuillez remplir tous les champs obligatoires', 'error');
+            return;
+          }
+
+          // Generate order number
+          const orderNumber = 'ORD-' + Date.now();
+          document.getElementById('order-number').textContent = orderNumber;
+
+          // Show success modal
+          document.getElementById('success-backdrop').classList.add('active');
+          document.getElementById('success-modal').classList.add('active');
+
+          // Clear cart
+          cart.clear();
+        });
+
+        renderOrderItems();
+      }
+    });
+  </script>
+</body>
+</html>

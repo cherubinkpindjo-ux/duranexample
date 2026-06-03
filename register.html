@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription - DURANIMPORT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2a10 10 0 0 1 10 10c0 .552-.004 1-.004 1h-2c0-4.418-3.582-8-8-8S4 8.582 4 13c0 3.5 2.2 6.5 5.3 7.6l-.7 2A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./src/assets/css/styles.css">
+</head>
+<body>
+  <div class="loader-wrapper"><div class="loader"></div></div>
+  <div class="auth-wrapper">
+    <div class="auth-card animate-fade-in" style="max-width: 480px;">
+      <div class="auth-header">
+        <a href="index.html" class="navbar-brand d-inline-block mb-3">
+          <i class="fas fa-mobile-alt me-1"></i><span>DURANIMPORT</span>
+        </a>
+        <h2>Créer un Compte</h2>
+        <p class="text-muted">Rejoignez DURANIMPORT pour des offres exclusives</p>
+      </div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label">Nom Complet</label>
+          <div class="input-group">
+            <span class="input-group-icon"><i class="fas fa-user"></i></span>
+            <input type="text" class="form-control" name="name" placeholder="Amadou Diallo" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Adresse Email</label>
+          <div class="input-group">
+            <span class="input-group-icon"><i class="fas fa-envelope"></i></span>
+            <input type="email" class="form-control" name="email" placeholder="votre@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Numéro de Téléphone</label>
+          <div class="input-group">
+            <span class="input-group-icon"><i class="fas fa-phone"></i></span>
+            <input type="tel" class="form-control" name="phone" placeholder="+221 77 123 45 67" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mot de Passe</label>
+          <div class="input-group">
+            <span class="input-group-icon"><i class="fas fa-lock"></i></span>
+            <input type="password" class="form-control" name="password" placeholder="••••••••" id="password" required minlength="6">
+            <span class="password-toggle" onclick="togglePassword()">
+              <i class="fas fa-eye" id="eye-icon"></i>
+            </span>
+          </div>
+          <small class="text-muted">Minimum 6 caractères</small>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirmer le Mot de Passe</label>
+          <div class="input-group">
+            <span class="input-group-icon"><i class="fas fa-lock"></i></span>
+            <input type="password" class="form-control" name="confirmPassword" placeholder="••••••••" id="confirmPassword" required>
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="terms" required>
+          <label class="form-check-label small" for="terms">
+            J'accepte les <a href="#">conditions d'utilisation</a> et la <a href="#">politique de confidentialité</a>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg w-100">
+          <i class="fas fa-user-plus me-2"></i>Créer mon Compte
+        </button>
+      </form>
+
+      <div class="auth-divider">
+        <span>ou</span>
+      </div>
+
+      <button class="social-btn">
+        <i class="fab fa-google" style="color: #ea4335;"></i>
+        Continuer avec Google
+      </button>
+
+      <button class="social-btn">
+        <i class="fab fa-facebook" style="color: #1877f2;"></i>
+        Continuer avec Facebook
+      </button>
+
+      <div class="text-center mt-4">
+        <p class="text-muted mb-0">Déjà inscrit? <a href="login.html">Se connecter</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./src/assets/js/app.js"></script>
+  <script>
+    function togglePassword() {
+      const password = document.getElementById('password');
+      const icon = document.getElementById('eye-icon');
+      if (password.type === 'password') {
+        password.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        password.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const password = this.password.value;
+      const confirmPassword = this.confirmPassword.value;
+
+      if (password !== confirmPassword) {
+        window.DURANIMPORT.Toast.show('Les mots de passe ne correspondent pas', 'error');
+        return;
+      }
+
+      const userData = {
+        name: this.name.value,
+        email: this.email.value,
+        phone: this.phone.value,
+        password: this.password.value,
+        avatar: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400',
+        address: { street: '', city: 'Dakar', country: 'Sénégal' }
+      };
+
+      if (window.DURANIMPORT.Auth.register(userData)) {
+        setTimeout(() => window.location.href = 'dashboard.html', 500);
+      }
+    });
+  </script>
+</body>
+</html>

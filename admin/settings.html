@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Paramètres - DURANIMPORT Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2a10 10 0 0 1 10 10c0 .552-.004 1-.004 1h-2c0-4.418-3.582-8-8-8S4 8.582 4 13c0 3.5 2.2 6.5 5.3 7.6l-.7 2A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../src/assets/css/styles.css">
+  <style>
+    .admin-sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;background:linear-gradient(180deg,#1a1a2e 0%,#16213e 100%);padding-top:20px;overflow-y:auto;z-index:1000}
+    .admin-main{margin-left:260px;min-height:100vh;background:#f5f5f7}
+    .admin-nav-item{display:flex;align-items:center;padding:12px 24px;color:rgba(255,255,255,0.7);transition:all 0.3s;border-left:3px solid transparent}
+    .admin-nav-item:hover,.admin-nav-item.active{background:rgba(255,255,255,0.1);color:#fff;border-left-color:#0071e3}
+    .admin-nav-item i{width:20px;margin-right:12px}
+    .stat-card{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+  </style>
+</head>
+<body>
+  <aside class="admin-sidebar">
+    <div class="text-center mb-4 px-3">
+      <div style="width:50px;height:50px;background:linear-gradient(135deg,#0071e3 0%,#34c759 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto">
+        <i class="fas fa-mobile-alt text-white fa-lg"></i>
+      </div>
+      <h6 class="text-white mt-2 mb-0">DURANIMPORT</h6>
+      <small class="text-muted">Admin Panel</small>
+    </div>
+    <nav class="mt-4">
+      <a href="index.html" class="admin-nav-item"><i class="fas fa-chart-line"></i><span>Tableau de Bord</span></a>
+      <a href="products.html" class="admin-nav-item"><i class="fas fa-box"></i><span>Produits</span></a>
+      <a href="orders.html" class="admin-nav-item"><i class="fas fa-shopping-bag"></i><span>Commandes</span></a>
+      <a href="customers.html" class="admin-nav-item"><i class="fas fa-users"></i><span>Clients</span></a>
+      <a href="payments.html" class="admin-nav-item"><i class="fas fa-credit-card"></i><span>Paiements</span></a>
+      <a href="analytics.html" class="admin-nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+      <a href="settings.html" class="admin-nav-item active"><i class="fas fa-cog"></i><span>Paramètres</span></a>
+      <hr class="mx-3" style="border-color:rgba(255,255,255,0.1)">
+      <a href="../index.html" class="admin-nav-item text-warning"><i class="fas fa-external-link-alt"></i><span>Voir le Site</span></a>
+      <a href="login.html" class="admin-nav-item text-danger logout-btn"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="bg-white px-4 py-3" style="box-shadow:0 2px 10px rgba(0,0,0,0.05)">
+      <h4 class="mb-0">Paramètres</h4>
+      <small class="text-muted">Configuration de la boutique</small>
+    </header>
+
+    <div class="p-4">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="stat-card mb-4">
+            <h5 class="mb-4"><i class="fas fa-store me-2"></i>Informations Boutique</h5>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nom de la boutique</label>
+                <input type="text" class="form-control" value="DURANIMPORT">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email de contact</label>
+                <input type="email" class="form-control" value="contact@duranimport.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Téléphone</label>
+                <input type="tel" class="form-control" value="+221 77 123 45 67">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">WhatsApp</label>
+                <input type="tel" class="form-control" value="+221 77 123 45 67">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Adresse</label>
+                <input type="text" class="form-control" value="Dakar, Sénégal">
+              </div>
+            </div>
+            <button class="btn btn-primary mt-4"><i class="fas fa-save me-2"></i>Sauvegarder</button>
+          </div>
+
+          <div class="stat-card mb-4">
+            <h5 class="mb-4"><i class="fas fa-truck me-2"></i>Livraison</h5>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">Livraison gratuite à partir de</label>
+                <input type="number" class="form-control" value="150000">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Frais de livraison (Dakar)</label>
+                <input type="number" class="form-control" value="0">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Frais livraison (autres)</label>
+                <input type="number" class="form-control" value="5000">
+              </div>
+            </div>
+            <button class="btn btn-primary mt-4"><i class="fas fa-save me-2"></i>Sauvegarder</button>
+          </div>
+
+          <div class="stat-card">
+            <h5 class="mb-4"><i class="fas fa-credit-card me-2"></i>Paiements</h5>
+            <div class="mb-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="paymentMtn" checked>
+                <label class="form-check-label" for="paymentMtn">MTN Mobile Money</label>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="paymentMoov" checked>
+                <label class="form-check-label" for="paymentMoov">Moov Money</label>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="paymentCeltis" checked>
+                <label class="form-check-label" for="paymentCeltis">Celtis Cash</label>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="paymentCash" checked>
+                <label class="form-check-label" for="paymentCash">Paiement à la livraison</label>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-4"><i class="fas fa-save me-2"></i>Sauvegarder</button>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="stat-card mb-4">
+            <h5 class="mb-4"><i class="fas fa-user-shield me-2"></i>Mon Compte Admin</h5>
+            <div class="text-center mb-4">
+              <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?w=200" alt="Avatar" class="rounded-circle mb-3" width="100" height="100">
+              <button class="btn btn-sm btn-outline"><i class="fas fa-camera me-2"></i>Changer photo</button>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Nom</label>
+              <input type="text" class="form-control" value="Administrateur">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" value="admin@duranimport.com">
+            </div>
+            <button class="btn btn-primary w-100"><i class="fas fa-save me-2"></i>Mettre à jour</button>
+          </div>
+
+          <div class="stat-card">
+            <h5 class="mb-4"><i class="fas fa-lock me-2"></i>Changer Mot de Passe</h5>
+            <div class="mb-3">
+              <label class="form-label">Mot de passe actuel</label>
+              <input type="password" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Nouveau mot de passe</label>
+              <input type="password" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Confirmer nouveau mot de passe</label>
+              <input type="password" class="form-control">
+            </div>
+            <button class="btn btn-warning w-100"><i class="fas fa-key me-2"></i>Changer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const admin = localStorage.getItem('duranimport_admin');
+    if (!admin || !JSON.parse(admin).loggedIn) window.location.href = 'login.html';
+
+    document.querySelectorAll('.logout-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('duranimport_admin');
+        window.location.href = 'login.html';
+      });
+    });
+  </script>
+</body>
+</html>

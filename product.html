@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Détails du produit - DURANIMPORT iPhone reconditionné">
+  <title>Produit - DURANIMPORT</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2a10 10 0 0 1 10 10c0 .552-.004 1-.004 1h-2c0-4.418-3.582-8-8-8S4 8.582 4 13c0 3.5 2.2 6.5 5.3 7.6l-.7 2A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./src/assets/css/styles.css">
+</head>
+<body>
+  <div class="loader-wrapper"><div class="loader"></div></div>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fas fa-mobile-alt"></i><span>DURANIMPORT</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link active" href="shop.html">Boutique</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">À Propos</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <a href="cart.html" class="nav-link position-relative"><i class="fas fa-shopping-cart nav-icon"></i><span class="cart-badge" style="display: none;">0</span></a>
+          <a href="login.html" class="nav-link"><i class="fas fa-user nav-icon"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-5" style="margin-top: 80px;">
+    <section class="section py-5 bg-light">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="shop.html">Boutique</a></li>
+            <li class="breadcrumb-item active" id="breadcrumb-product" aria-current="page">Produit</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section pt-5">
+      <div class="container">
+        <div class="row g-5" id="product-detail">
+          <!-- Content loaded dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Produits Similaires</h2>
+          <p>Autres iPhone qui pourraient vous intéresser</p>
+        </div>
+        <div class="row g-4" id="similar-products">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom py-3">
+        <p class="mb-0 text-center">&copy; 2024 DURANIMPORT. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./src/assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.DURANIMPORT) {
+        const params = new URLSearchParams(window.location.search);
+        const productId = parseInt(params.get('id')) || 1;
+        const product = window.DURANIMPORT.PRODUCTS.find(p => p.id === productId) || window.DURANIMPORT.PRODUCTS[0];
+
+        document.getElementById('breadcrumb-product').textContent = product.name;
+        document.title = `${product.name} - DURANIMPORT`;
+
+        const productDetail = document.getElementById('product-detail');
+        productDetail.innerHTML = `
+          <div class="col-lg-6">
+            <div class="glass-card p-4">
+              <img src="${product.image}" alt="${product.name}" class="img-fluid rounded" style="max-height: 500px; object-fit: contain;">
+              <div class="row g-2 mt-3" id="gallery">
+                ${product.gallery.map((img, i) => `
+                  <div class="col-3">
+                    <img src="${img}" alt="Vue ${i+1}" class="img-fluid rounded gallery-thumb" style="cursor: pointer; opacity: ${i === 0 ? 1 : 0.6};">
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            ${product.badge ? `<span class="product-badge badge-${product.badge} mb-3">${product.badge === 'new' ? 'Nouveau' : product.badge === 'sale' ? 'Promo' : 'Populaire'}</span>` : ''}
+            <h1 class="display-4 mb-3">${product.name}</h1>
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="star-rating" style="color: #ffc107;">
+                ${'<i class="fas fa-star"></i>'.repeat(Math.floor(product.rating))}
+              </div>
+              <span class="text-muted">${product.rating}/5 (${product.reviews} avis)</span>
+            </div>
+            <div class="product-price mb-4">
+              <span class="price-current h2">${window.DURANIMPORT.Utils.formatPrice(product.price)}</span>
+              ${product.originalPrice ? `<span class="price-original h4 text-muted">${window.DURANIMPORT.Utils.formatPrice(product.originalPrice)}</span>` : ''}
+            </div>
+            <div class="glass-card p-4 mb-4">
+              <div class="row g-3">
+                <div class="col-6"><strong>Modèle:</strong> ${product.model}</div>
+                <div class="col-6"><strong>Capacité:</strong> ${product.capacity}</div>
+                <div class="col-6"><strong>Couleur:</strong> ${product.color}</div>
+                <div class="col-6"><strong>État:</strong> <span class="text-success fw-bold">${product.condition}</span></div>
+                <div class="col-6"><strong>Batterie:</strong> ${product.batteryHealth}%</div>
+                <div class="col-6"><strong>Stock:</strong> <span class="text-success">${product.stock > 10 ? 'En stock' : `Seulement ${product.stock}`}</span></div>
+              </div>
+            </div>
+            <p class="mb-4">${product.description}</p>
+            <div class="mb-4">
+              <h5>Caractéristiques:</h5>
+              <div class="d-flex flex-wrap gap-2">
+                ${product.features.map(f => `<span class="badge bg-light text-dark">${f}</span>`).join('')}
+              </div>
+            </div>
+            <div class="d-flex gap-3 flex-wrap">
+              <button class="btn btn-primary btn-lg flex-grow-1 add-to-cart-main" data-id="${product.id}">
+                <i class="fas fa-shopping-cart me-2"></i>Ajouter au Panier
+              </button>
+              <button class="btn btn-success btn-lg buy-now" data-id="${product.id}">
+                <i class="fas fa-bolt me-2"></i>Achat Rapide
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.querySelector('.add-to-cart-main').addEventListener('click', () => {
+          window.DURANIMPORT.Cart.add(product.id);
+        });
+
+        document.querySelector('.buy-now').addEventListener('click', () => {
+          window.DURANIMPORT.Cart.add(product.id);
+          window.location.href = 'checkout.html';
+        });
+
+        // Similar products
+        const similar = window.DURANIMPORT.PRODUCTS.filter(p => p.id !== productId).slice(0, 4);
+        const similarGrid = document.getElementById('similar-products');
+        similarGrid.innerHTML = similar.map(p => `
+          <div class="col-md-6 col-lg-3">
+            <div class="product-card hover-lift" data-id="${p.id}" style="cursor: pointer;">
+              <div class="product-image-wrapper">
+                <img src="${p.image}" alt="${p.name}" class="product-image">
+              </div>
+              <div class="product-info">
+                <h5 class="product-title">${p.name}</h5>
+                <p class="product-specs">${p.capacity} • ${p.condition}</p>
+                <div class="product-price">
+                  <span class="price-current">${window.DURANIMPORT.Utils.formatPrice(p.price)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('#similar-products .product-card').forEach(card => {
+          card.addEventListener('click', () => {
+            window.location.href = `product.html?id=${card.dataset.id}`;
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

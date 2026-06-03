@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gestion Produits - DURANIMPORT Admin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230071e3'%3E%3Cpath d='M17.5 12a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 2a10 10 0 0 1 10 10c0 .552-.004 1-.004 1h-2c0-4.418-3.582-8-8-8S4 8.582 4 13c0 3.5 2.2 6.5 5.3 7.6l-.7 2A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../src/assets/css/styles.css">
+  <style>
+    .admin-sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;background:linear-gradient(180deg,#1a1a2e 0%,#16213e 100%);padding-top:20px;overflow-y:auto;z-index:1000}
+    .admin-main{margin-left:260px;min-height:100vh;background:#f5f5f7}
+    .admin-nav-item{display:flex;align-items:center;padding:12px 24px;color:rgba(255,255,255,0.7);transition:all 0.3s;border-left:3px solid transparent}
+    .admin-nav-item:hover,.admin-nav-item.active{background:rgba(255,255,255,0.1);color:#fff;border-left-color:#0071e3}
+    .admin-nav-item i{width:20px;margin-right:12px}
+    .stat-card{background:white;border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+    .product-img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+    .action-btn{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;transition:all 0.2s}
+    .action-btn:hover{transform:scale(1.1)}
+  </style>
+</head>
+<body>
+  <aside class="admin-sidebar">
+    <div class="text-center mb-4 px-3">
+      <div style="width:50px;height:50px;background:linear-gradient(135deg,#0071e3 0%,#34c759 100%);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto">
+        <i class="fas fa-mobile-alt text-white fa-lg"></i>
+      </div>
+      <h6 class="text-white mt-2 mb-0">DURANIMPORT</h6>
+      <small class="text-muted">Admin Panel</small>
+    </div>
+    <nav class="mt-4">
+      <a href="index.html" class="admin-nav-item"><i class="fas fa-chart-line"></i><span>Tableau de Bord</span></a>
+      <a href="products.html" class="admin-nav-item active"><i class="fas fa-box"></i><span>Produits</span></a>
+      <a href="orders.html" class="admin-nav-item"><i class="fas fa-shopping-bag"></i><span>Commandes</span></a>
+      <a href="customers.html" class="admin-nav-item"><i class="fas fa-users"></i><span>Clients</span></a>
+      <a href="payments.html" class="admin-nav-item"><i class="fas fa-credit-card"></i><span>Paiements</span></a>
+      <a href="analytics.html" class="admin-nav-item"><i class="fas fa-chart-bar"></i><span>Analytics</span></a>
+      <a href="settings.html" class="admin-nav-item"><i class="fas fa-cog"></i><span>Paramètres</span></a>
+      <hr class="mx-3" style="border-color:rgba(255,255,255,0.1)">
+      <a href="../index.html" class="admin-nav-item text-warning"><i class="fas fa-external-link-alt"></i><span>Voir le Site</span></a>
+      <a href="login.html" class="admin-nav-item text-danger logout-btn"><i class="fas fa-sign-out-alt"></i><span>Déconnexion</span></a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="bg-white px-4 py-3 d-flex justify-content-between align-items-center" style="box-shadow:0 2px 10px rgba(0,0,0,0.05)">
+      <div><h4 class="mb-0">Gestion des Produits</h4><small class="text-muted">Gérez votre catalogue d'iPhone</small></div>
+      <div>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal" onclick="resetForm()">
+          <i class="fas fa-plus me-2"></i>Ajouter un Produit
+        </button>
+      </div>
+    </header>
+
+    <div class="p-4">
+      <!-- Filters -->
+      <div class="stat-card mb-4">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <input type="text" class="form-control" id="searchProduct" placeholder="Rechercher un produit...">
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" id="filterModel">
+              <option value="">Tous modèles</option>
+              <option value="15">iPhone 15</option>
+              <option value="14">iPhone 14</option>
+              <option value="13">iPhone 13</option>
+              <option value="12">iPhone 12</option>
+              <option value="11">iPhone 11</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" id="filterStock">
+              <option value="">Tous stocks</option>
+              <option value="low">Stock faible (&lt;10)</option>
+              <option value="out">Rupture</option>
+              <option value="ok">En stock</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="stat-card">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th style="width:40px"><input type="checkbox" class="form-check-input"></th>
+                <th>Produit</th>
+                <th>Modèle</th>
+                <th>Capacité</th>
+                <th>État</th>
+                <th>Prix</th>
+                <th>Stock</th>
+                <th>Statut</th>
+                <th style="width:120px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable">
+              <!-- Loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="mt-4">
+          <ul class="pagination justify-content-center">
+            <li class="page-item disabled"><a class="page-link" href="#">Précédent</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">Suivant</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <!-- Product Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Ajouter un Produit</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="productForm">
+            <input type="hidden" id="productId">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Nom du Produit *</label>
+                <input type="text" class="form-control" id="productName" required placeholder="iPhone 15 Pro Max">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Modèle *</label>
+                <select class="form-select" id="productModel" required>
+                  <option value="">Sélectionner</option>
+                  <option value="iPhone 15 Pro Max">iPhone 15 Pro Max</option>
+                  <option value="iPhone 15 Pro">iPhone 15 Pro</option>
+                  <option value="iPhone 15">iPhone 15</option>
+                  <option value="iPhone 14 Pro Max">iPhone 14 Pro Max</option>
+                  <option value="iPhone 14 Pro">iPhone 14 Pro</option>
+                  <option value="iPhone 14">iPhone 14</option>
+                  <option value="iPhone 13 Pro">iPhone 13 Pro</option>
+                  <option value="iPhone 13">iPhone 13</option>
+                  <option value="iPhone 12 Pro">iPhone 12 Pro</option>
+                  <option value="iPhone 12">iPhone 12</option>
+                  <option value="iPhone 11 Pro">iPhone 11 Pro</option>
+                  <option value="iPhone 11">iPhone 11</option>
+                  <option value="iPhone XR">iPhone XR</option>
+                  <option value="iPhone SE (2022)">iPhone SE (2022)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Capacité *</label>
+                <select class="form-select" id="productCapacity" required>
+                  <option value="64GB">64GB</option>
+                  <option value="128GB" selected>128GB</option>
+                  <option value="256GB">256GB</option>
+                  <option value="512GB">512GB</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Couleur</label>
+                <input type="text" class="form-control" id="productColor" placeholder="Noir">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">État *</label>
+                <select class="form-select" id="productCondition" required>
+                  <option value="Excellent">Excellent</option>
+                  <option value="Très bon">Très bon</option>
+                  <option value="Bon">Bon</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Prix (FCFA) *</label>
+                <input type="number" class="form-control" id="productPrice" required placeholder="850000">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Prix Original (FCFA)</label>
+                <input type="number" class="form-control" id="productOriginalPrice" placeholder="1050000">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Stock *</label>
+                <input type="number" class="form-control" id="productStock" required placeholder="10">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Santé Batterie (%) *</label>
+                <input type="number" class="form-control" id="productBattery" required min="80" max="100" placeholder="95">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Badge</label>
+                <select class="form-select" id="productBadge">
+                  <option value="">Aucun</option>
+                  <option value="new">Nouveau</option>
+                  <option value="sale">Promo</option>
+                  <option value="popular">Populaire</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Image URL</label>
+                <input type="url" class="form-control" id="productImage" placeholder="https://...">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" id="productDescription" rows="3"></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="button" class="btn btn-primary" onclick="saveProduct()">
+            <i class="fas fa-save me-2"></i>Enregistrer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const admin = localStorage.getItem('duranimport_admin');
+    if (!admin || !JSON.parse(admin).loggedIn) window.location.href = 'login.html';
+
+    document.querySelectorAll('.logout-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('duranimport_admin');
+        window.location.href = 'login.html';
+      });
+    });
+
+    let products = [
+      {id:1,name:'iPhone 15 Pro Max',model:'iPhone 15 Pro Max',capacity:'256GB',color:'Titane noir',condition:'Excellent',price:850000,originalPrice:1050000,stock:12,battery:95,badge:'new',image:'https://images.pexels.com/photos/1294886/pexels-photo-1294886.jpeg'},
+      {id:2,name:'iPhone 15 Pro',model:'iPhone 15 Pro',capacity:'128GB',color:'Titane bleu',condition:'Excellent',price:720000,originalPrice:890000,stock:18,battery:92,badge:'popular',image:'https://images.pexels.com/photos/1294886/pexels-photo-1294886.jpeg'},
+      {id:3,name:'iPhone 14 Pro Max',model:'iPhone 14 Pro Max',capacity:'256GB',color:'Violet foncé',condition:'Très bon',price:650000,originalPrice:800000,stock:25,battery:88,badge:'sale',image:'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg'},
+      {id:4,name:'iPhone 13 Pro',model:'iPhone 13 Pro',capacity:'256GB',color:'Gris sidéral',condition:'Bon',price:420000,originalPrice:550000,stock:30,battery:85,badge:'',image:'https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg'},
+      {id:5,name:'iPhone 11',model:'iPhone 11',capacity:'128GB',color:'Rouge',condition:'Bon',price:175000,originalPrice:230000,stock:3,battery:84,badge:'',image:'https://images.pexels.com/photos/1294886/pexels-photo-1294886.jpeg'},
+    ];
+
+    function renderProducts() {
+      const tbody = document.getElementById('productsTable');
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td><input type="checkbox" class="form-check-input"></td>
+          <td>
+            <div class="d-flex align-items-center">
+              <img src="${p.image}" class="product-img me-3">
+              <div>
+                <strong>${p.name}</strong>
+                <small class="d-block text-muted">${p.color}</small>
+              </div>
+            </div>
+          </td>
+          <td>${p.model}</td>
+          <td>${p.capacity}</td>
+          <td><span class="badge bg-${p.condition==='Excellent'?'success':p.condition==='Très bon'?'primary':'secondary'}">${p.condition}</span></td>
+          <td><strong>${p.price.toLocaleString()}</strong><small class="text-muted"> FCFA</small></td>
+          <td><span class="badge ${p.stock <= 5 ? 'bg-danger' : p.stock <= 10 ? 'bg-warning' : 'bg-success'}">${p.stock}</span></td>
+          <td><span class="badge bg-success">Actif</span></td>
+          <td>
+            <button class="action-btn btn-outline me-1" onclick="editProduct(${p.id})"><i class="fas fa-edit"></i></button>
+            <button class="action-btn btn-outline text-danger" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function resetForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('productId').value = '';
+      document.getElementById('modalTitle').textContent = 'Ajouter un Produit';
+    }
+
+    function editProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('productId').value = p.id;
+      document.getElementById('productName').value = p.name;
+      document.getElementById('productModel').value = p.model;
+      document.getElementById('productCapacity').value = p.capacity;
+      document.getElementById('productColor').value = p.color;
+      document.getElementById('productCondition').value = p.condition;
+      document.getElementById('productPrice').value = p.price;
+      document.getElementById('productOriginalPrice').value = p.originalPrice || '';
+      document.getElementById('productStock').value = p.stock;
+      document.getElementById('productBattery').value = p.battery;
+      document.getElementById('productBadge').value = p.badge || '';
+      document.getElementById('productImage').value = p.image;
+      document.getElementById('modalTitle').textContent = 'Modifier le Produit';
+      const modal = new bootstrap.Modal(document.getElementById('productModal'));
+      modal.show();
+    }
+
+    function saveProduct() {
+      const id = document.getElementById('productId').value;
+      const product = {
+        id: id ? parseInt(id) : Date.now(),
+        name: document.getElementById('productName').value,
+        model: document.getElementById('productModel').value,
+        capacity: document.getElementById('productCapacity').value,
+        color: document.getElementById('productColor').value,
+        condition: document.getElementById('productCondition').value,
+        price: parseInt(document.getElementById('productPrice').value),
+        originalPrice: parseInt(document.getElementById('productOriginalPrice').value) || null,
+        stock: parseInt(document.getElementById('productStock').value),
+        battery: parseInt(document.getElementById('productBattery').value),
+        badge: document.getElementById('productBadge').value,
+        image: document.getElementById('productImage').value || 'https://images.pexels.com/photos/1294886/pexels-photo-1294886.jpeg'
+      };
+
+      if (id) {
+        const idx = products.findIndex(x => x.id === parseInt(id));
+        products[idx] = product;
+      } else {
+        products.push(product);
+      }
+
+      renderProducts();
+      bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+      alert(id ? 'Produit modifié!' : 'Produit ajouté!');
+    }
+
+    function deleteProduct(id) {
+      if (confirm('Supprimer ce produit?')) {
+        products = products.filter(p => p.id !== id);
+        renderProducts();
+      }
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
